@@ -1,0 +1,402 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>展譽電氣公司 - 高壓電力整合專家</title>
+    <style>
+        /* --- 全局樣式 --- */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        h1, h2, h3 {
+            color: #003366; /* 深藍色標題 */
+            font-weight: 700;
+        }
+
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        /* --- 導覽列 --- */
+        header {
+            background-color: #fff;
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #005A9C;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav li {
+            margin-left: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #005A9C;
+        }
+
+        /* --- 主視覺區 --- */
+        .hero {
+            background-image: linear-gradient(rgba(0, 51, 102, 0.7), rgba(0, 51, 102, 0.7)), url('https://images.unsplash.com/photo-1581092921539-b141f8c688b7?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        .cta-button {
+            background-color: #007BFF;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* --- 服務項目卡片 --- */
+        .services-grid, .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card, .feature-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover, .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 90, 156, 0.15);
+        }
+
+        .service-card h3 {
+            margin-top: 0;
+            color: #005A9C;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+            color: #555;
+            text-align: left;
+        }
+        
+        .service-card ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .service-card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #007BFF;
+        }
+        
+        /* --- 實績案例 --- */
+        .project-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+        
+        .project-content h4 {
+            margin-top: 0;
+            color: #005A9C;
+        }
+        
+        .project-tag {
+            background-color: #e7f3ff;
+            color: #005A9C;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+
+        /* --- 聯絡我們 --- */
+        #contact {
+            background-color: #003366;
+            color: #fff;
+        }
+
+        #contact h2 {
+            color: #fff;
+            text-align: center;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 40px auto 0 auto;
+            display: grid;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 1em;
+        }
+
+        .contact-form button {
+            background-color: #007BFF;
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .contact-form button:hover {
+            background-color: #0056b3;
+        }
+        
+
+        /* --- 頁腳 --- */
+        footer {
+            background-color: #333;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">展譽電氣</div>
+        <nav>
+            <ul>
+                <li><a href="#about">關於我們</a></li>
+                <li><a href="#services">核心服務</a></li>
+                <li><a href="#features">我們的優勢</a></li>
+                <li><a href="#projects">實績案例</a></li>
+                <li><a href="#contact">聯絡我們</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>您最值得信賴的高壓電力整合專家</h1>
+            <p>展譽電氣，具備甲級承裝與高壓檢驗雙重認證。從規劃設計、設備施工、定期檢驗到智慧節能，為您的企業提供最安全、穩定、高效的一站式電力解決方案。</p>
+            <a href="#contact" class="cta-button">立即免費諮詢</a>
+        </section>
+
+        <section id="about" class="container">
+            <h2 style="text-align:center; margin-bottom: 40px;">關於我們：專注高壓領域，守護您的用電核心</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto;">展譽電氣有限公司深耕高壓電力領域多年，我們不僅是經濟部核准的「甲級承裝業」與「高壓檢驗業」廠商，更是一家以客戶為中心的技術顧問公司。我們整合了資深工程師、專業電機技師與電力自動化IT專家，組成堅實的技術聯盟，致力於為製造業、商業大樓、數據中心等高壓用戶，提供從源頭到終端的全方位服務，確保您的電力系統安全無虞、運轉高效。</p>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2 style="text-align:center;">核心服務項目</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>顧問規劃與系統分析</h3>
+                        <ul>
+                            <li>高壓用戶設計規劃</li>
+                            <li>系統分析與電力品質診斷</li>
+                            <li>用電規劃與契約容量評估</li>
+                            <li>新設/增設/變更用電方案</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <h3>甲級承裝與設備更新</h3>
+                        <ul>
+                           <li>高壓設備安裝與施工</li>
+                           <li>變壓器、斷路器等設備汰換</li>
+                           <li>功率因數改善工程</li>
+                           <li>節能規劃與工程實施</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <h3>高壓檢驗與緊急維護</h3>
+                        <ul>
+                            <li>法定高壓設備定期檢驗</li>
+                            <li>紅外線熱顯像等預防性檢測</li>
+                            <li>24/7 全天候緊急搶修</li>
+                            <li>維護保養合約規劃</li>
+                        </ul>
+                    </div>
+                     <div class="service-card">
+                        <h3>智慧電力自動化</h3>
+                        <ul>
+                           <li>電力監控系統 (SCADA) 建置</li>
+                           <li>能源管理系統 (EMS) 導入</li>
+                           <li>需量控制與數據分析</li>
+                           <li>智慧電網整合方案</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="container">
+            <h2 style="text-align:center;">選擇展譽，選擇安心與高效</h2>
+            <div class="features-grid">
+                 <div class="feature-card">
+                    <h3>一站式整合服務</h3>
+                    <p>從設計、施工、檢驗到維護，單一窗口處理所有電力事務，無須面對多個廠商，溝通更高效。</p>
+                </div>
+                 <div class="feature-card">
+                    <h3>專業雙證照，技術最可靠</h3>
+                    <p>同時擁有「甲級承裝」與「高壓檢驗」資格，確保施工品質與檢驗的公正專業性，符合所有法規要求。</p>
+                </div>
+                 <div class="feature-card">
+                    <h3>頂尖技術聯盟</h3>
+                    <p>結合電機技師與IT自動化專家，提供簽證、計算到系統整合的完整技術支援，解決複雜電力問題。</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="projects">
+            <div class="container">
+                <h2 style="text-align:center;">實績案例</h2>
+                <div class="services-grid">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=2064&auto=format&fit=crop" alt="工廠照片">
+                        <div class="project-content">
+                            <span class="project-tag">電子業</span>
+                            <h4>某半導體廠節能改善工程</h4>
+                            <p><strong>挑戰：</strong>舊式變壓器效率低落，導致電費居高不下。
+                            <br><strong>解決方案：</strong>更換高效率非晶質變壓器，並進行功率因數改善，實質為客戶年省下15%的電費支出。</p>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1554469384-e58fac1668c7?q=80&w=1974&auto=format&fit=crop" alt="商辦大樓照片">
+                        <div class="project-content">
+                             <span class="project-tag">商業大樓</span>
+                            <h4>大型商辦年度高壓定檢</h4>
+                             <p><strong>挑戰：</strong>需在不影響商場營業的離峰時間完成法定檢驗。
+                             <br><strong>解決方案：</strong>縝密規劃夜間停電檢驗流程，順利完成所有測試並提交合格報告，確保供電穩定。</p>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                         <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=2069&auto=format&fit=crop" alt="數據中心照片">
+                        <div class="project-content">
+                             <span class="project-tag">數據中心</span>
+                            <h4>IDC機房電力自動化監控建置</h4>
+                             <p><strong>挑戰：</strong>客戶需要即時掌握電力系統狀態，預防任何停電風險。
+                             <br><strong>解決方案：</strong>導入SCADA圖控系統，整合所有電力迴路數據，實現遠端監控與即時警報功能。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>聯絡我們</h2>
+                <form class="contact-form">
+                    <input type="text" name="company" placeholder="公司名稱" required>
+                    <input type="text" name="name" placeholder="聯絡人姓名" required>
+                    <input type="email" name="email" placeholder="電子郵件" required>
+                    <input type="tel" name="phone" placeholder="聯絡電話">
+                    <textarea name="message" rows="5" placeholder="請在此描述您的需求..." required></textarea>
+                    <button type="submit">送出表單</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 展譽電氣有限公司. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+```
